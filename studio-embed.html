@@ -1,0 +1,1099 @@
+<!-- ════════════════════════════════════════════════
+  STUDIO (studio.design) カスタムHTMLブロック用
+  まる助 霞が関店 — 埋め込みコード
+  ▶ STUDIOの「埋め込み」コンポーネントに貼り付けてください
+════════════════════════════════════════════════ -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700;800&family=Noto+Sans+JP:wght@300;400;500&display=swap');
+
+/* ── リセット（スコープ内のみ） ── */
+#ms-root *, #ms-root *::before, #ms-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── ルート＆カスタムプロパティ ── */
+#ms-root {
+  --bg:           #080706;
+  --bg-2:         #100e0c;
+  --bg-3:         #161210;
+  --ember:        #c8813a;
+  --ember-dim:    #8a5523;
+  --ember-bright: #e8a055;
+  --white:        #f2ede8;
+  --muted:        #7a7068;
+  --divider:      #2a2420;
+  --fd:           'Shippori Mincho', serif;
+  --fb:           'Noto Sans JP', sans-serif;
+
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--fb);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* ── グレインテクスチャ ── */
+#ms-root::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9000;
+  opacity: 0.4;
+}
+
+/* ══ NAV ══ */
+#ms-root nav {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+  height: 68px;
+  background: linear-gradient(to bottom, rgba(8,7,6,0.97), rgba(8,7,6,0.6));
+  transition: background 0.4s, backdrop-filter 0.4s, border-bottom 0.4s;
+}
+
+#ms-root nav.scrolled {
+  background: rgba(8,7,6,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--divider);
+}
+
+#ms-root .ms-nav-logo {
+  font-family: var(--fd);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+#ms-root .ms-nav-logo em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+#ms-root .ms-nav-links {
+  display: flex;
+  list-style: none;
+  gap: clamp(1.2rem, 2.5vw, 2.8rem);
+  align-items: center;
+}
+
+#ms-root .ms-nav-links a {
+  font-family: var(--fb);
+  font-size: 0.73rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+#ms-root .ms-nav-links a:hover { color: var(--white); }
+
+#ms-root .ms-nav-links .ms-reserve {
+  color: var(--ember);
+  border: 1px solid var(--ember-dim);
+  padding: 0.42rem 1.1rem;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+
+#ms-root .ms-nav-links .ms-reserve:hover {
+  background: var(--ember);
+  color: var(--bg);
+}
+
+/* ハンバーガー */
+#ms-root .ms-nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+#ms-root .ms-nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--white);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ══ HERO ══ */
+#ms-root .ms-hero {
+  position: relative;
+  min-height: min(92vh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.25rem, 8vw, 8rem);
+  overflow: hidden;
+}
+
+#ms-root .ms-hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 70%, rgba(200,129,58,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 28% 50%, rgba(200,129,58,0.07) 0%, transparent 60%),
+    linear-gradient(160deg, #0f0b08 0%, #080706 50%, #0a0704 100%);
+}
+
+/* 炎パーティクル */
+#ms-root .ms-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#ms-root .ms-ember-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ember);
+  animation: ms-float-up linear infinite;
+  opacity: 0;
+}
+
+@keyframes ms-float-up {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  15%  { opacity: 0.85; }
+  70%  { opacity: 0.25; }
+  100% { transform: translateY(-110vh) translateX(var(--ms-drift, 0px)) scale(0.15); opacity: 0; }
+}
+
+#ms-root .ms-hero-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  color: var(--ember);
+  margin-bottom: 1.6rem;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: ms-fade-up 1s 0.3s forwards;
+}
+
+#ms-root .ms-hero-title {
+  font-family: var(--fd);
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: ms-fade-up 1s 0.55s forwards;
+}
+
+#ms-root .ms-hero-title em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+#ms-root .ms-hero-tagline {
+  margin-top: 1.8rem;
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(242,237,232,0.6);
+  letter-spacing: 0.14em;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: ms-fade-up 1s 0.8s forwards;
+}
+
+#ms-root .ms-hero-actions {
+  margin-top: 2.8rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  animation: ms-fade-up 1s 1s forwards;
+}
+
+#ms-root .ms-hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: clamp(1.25rem, 8vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  z-index: 2;
+  opacity: 0;
+  animation: ms-fade-in 1s 1.4s forwards;
+}
+
+#ms-root .ms-hero-scroll span {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+}
+
+#ms-root .ms-scroll-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(to bottom, var(--ember), transparent);
+  animation: ms-line-grow 1.5s 1.6s ease-out both, ms-line-blink 2s 3.2s infinite;
+}
+
+/* ══ ボタン ══ */
+#ms-root .ms-btn-primary {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding: 0.95rem 2.2rem;
+  background: var(--ember);
+  color: var(--bg);
+  font-family: var(--fb);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+#ms-root .ms-btn-primary:hover {
+  background: var(--ember-bright);
+  transform: translateY(-1px);
+}
+
+#ms-root .ms-btn-ghost {
+  display: inline-block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  padding: 0.95rem 2.2rem;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--fb);
+  font-weight: 400;
+  border: 1px solid var(--divider);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+#ms-root .ms-btn-ghost:hover { border-color: var(--muted); }
+
+/* ══ セクション共通 ══ */
+#ms-root section {
+  padding: clamp(4.5rem, 9vw, 8.5rem) clamp(1.25rem, 8vw, 8rem);
+}
+
+#ms-root .ms-section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+#ms-root .ms-section-heading {
+  font-family: var(--fd);
+  font-size: clamp(1.9rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.6rem;
+}
+
+#ms-root .ms-section-lead {
+  font-size: 0.93rem;
+  color: rgba(242,237,232,0.6);
+  max-width: 52ch;
+  line-height: 2;
+  letter-spacing: 0.04em;
+}
+
+#ms-root .ms-divider {
+  width: 38px;
+  height: 1px;
+  background: var(--ember);
+  margin: 1.8rem 0;
+}
+
+/* ══ PHILOSOPHY ══ */
+#ms-root #ms-philosophy {
+  background: var(--bg-2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+}
+
+#ms-root .ms-philosophy-deco {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ms-root .ms-kanji-large {
+  font-family: var(--fd);
+  font-size: clamp(7rem, 17vw, 17rem);
+  font-weight: 800;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,129,58,0.22);
+  line-height: 1;
+  user-select: none;
+}
+
+#ms-root .ms-ember-circle {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,129,58,0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ══ MENU ══ */
+#ms-root #ms-menu { background: var(--bg); }
+
+#ms-root .ms-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 1px;
+  margin-top: 3.2rem;
+  border: 1px solid var(--divider);
+}
+
+#ms-root .ms-menu-item {
+  padding: 1.8rem 1.6rem;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+#ms-root .ms-menu-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+  pointer-events: none;
+}
+
+#ms-root .ms-menu-item:hover { background: var(--bg-3); }
+#ms-root .ms-menu-item:hover::before { border-color: var(--ember-dim); }
+
+#ms-root .ms-item-num {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--ember-dim);
+  margin-bottom: 0.9rem;
+}
+
+#ms-root .ms-item-name {
+  font-family: var(--fd);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+
+#ms-root .ms-item-desc {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.75;
+  letter-spacing: 0.03em;
+}
+
+#ms-root .ms-item-price {
+  margin-top: 1.1rem;
+  font-family: var(--fd);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ember);
+  letter-spacing: -0.02em;
+}
+
+#ms-root .ms-item-price sup { font-size: 0.62em; vertical-align: super; }
+
+/* ══ COURSES ══ */
+#ms-root #ms-courses { background: var(--bg-2); }
+
+#ms-root .ms-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1.4rem;
+  margin-top: 3.2rem;
+}
+
+#ms-root .ms-course-card {
+  background: var(--bg);
+  border: 1px solid var(--divider);
+  padding: 2.2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+
+#ms-root .ms-course-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--ember), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+#ms-root .ms-course-card:hover { border-color: var(--ember-dim); }
+#ms-root .ms-course-card:hover::after { transform: scaleX(1); }
+
+#ms-root .ms-course-badge {
+  display: inline-block;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--ember);
+  border: 1px solid var(--ember-dim);
+  padding: 0.18rem 0.65rem;
+  margin-bottom: 1.4rem;
+}
+
+#ms-root .ms-course-name {
+  font-family: var(--fd);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.7rem;
+}
+
+#ms-root .ms-course-detail {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+#ms-root .ms-course-price {
+  margin-top: 1.6rem;
+  font-family: var(--fd);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+#ms-root .ms-course-price span {
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-family: var(--fb);
+  font-weight: 300;
+}
+
+/* ══ INFO ══ */
+#ms-root #ms-info { background: var(--bg); }
+
+#ms-root .ms-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 7rem);
+  margin-top: 3.2rem;
+}
+
+#ms-root .ms-info-block + .ms-info-block {
+  border-left: 1px solid var(--divider);
+  padding-left: clamp(2.5rem, 6vw, 7rem);
+}
+
+#ms-root .ms-info-row {
+  display: flex;
+  gap: 1.8rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--divider);
+  font-size: 0.83rem;
+}
+
+#ms-root .ms-info-row:first-child { border-top: 1px solid var(--divider); }
+
+#ms-root .ms-info-label {
+  flex-shrink: 0;
+  width: 84px;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--ember);
+  padding-top: 0.12rem;
+}
+
+#ms-root .ms-info-value {
+  color: rgba(242,237,232,0.78);
+  line-height: 1.85;
+}
+
+#ms-root .ms-facility-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 2.2rem;
+}
+
+#ms-root .ms-facility-tag {
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--divider);
+  padding: 0.32rem 0.8rem;
+}
+
+/* ══ ACCESS CTA ══ */
+#ms-root #ms-access-cta {
+  background: var(--bg-2);
+  padding: clamp(3.5rem, 7vw, 7rem) clamp(1.25rem, 8vw, 8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+#ms-root .ms-access-text h3 {
+  font-family: var(--fd);
+  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+#ms-root .ms-access-text p {
+  font-size: 0.83rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ══ FOOTER ══ */
+#ms-root footer {
+  background: var(--bg);
+  border-top: 1px solid var(--divider);
+  padding: clamp(2.8rem, 6vw, 5rem) clamp(1.25rem, 8vw, 8rem);
+}
+
+#ms-root .ms-footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 2.8rem;
+}
+
+#ms-root .ms-footer-brand .ms-logo-text {
+  font-family: var(--fd);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
+}
+
+#ms-root .ms-footer-brand .ms-logo-text em {
+  font-style: normal;
+  color: var(--ember);
+}
+
+#ms-root .ms-footer-brand p {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 2;
+  letter-spacing: 0.05em;
+}
+
+#ms-root .ms-footer-col h4 {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--ember);
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+
+#ms-root .ms-footer-col ul { list-style: none; }
+
+#ms-root .ms-footer-col li {
+  font-size: 0.76rem;
+  color: var(--muted);
+  padding: 0.3rem 0;
+  letter-spacing: 0.04em;
+  line-height: 1.65;
+}
+
+#ms-root .ms-footer-col li strong {
+  color: rgba(242,237,232,0.58);
+  font-weight: 400;
+}
+
+#ms-root .ms-footer-bottom {
+  border-top: 1px solid var(--divider);
+  padding-top: 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#ms-root .ms-footer-bottom p {
+  font-size: 0.63rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* ══ アニメーション ══ */
+@keyframes ms-fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ms-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ms-line-grow {
+  from { transform: scaleY(0); transform-origin: top; }
+  to   { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes ms-line-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+#ms-root .ms-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#ms-root .ms-reveal.ms-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══ レスポンシブ ══ */
+
+/* タブレット横〜小デスクトップ */
+@media (max-width: 1024px) {
+  #ms-root .ms-footer-inner {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+/* タブレット */
+@media (max-width: 860px) {
+  #ms-root #ms-philosophy { grid-template-columns: 1fr; }
+  #ms-root .ms-philosophy-deco { display: none; }
+
+  #ms-root .ms-nav-links {
+    position: fixed;
+    top: 68px;
+    right: 0;
+    bottom: 0;
+    width: 72vw;
+    background: rgba(10,8,7,0.98);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.2rem 1.8rem;
+    gap: 1.8rem;
+    transform: translateX(100%);
+    transition: transform 0.32s ease;
+    border-left: 1px solid var(--divider);
+    z-index: 300;
+  }
+  #ms-root .ms-nav-links.ms-open { transform: translateX(0); }
+  #ms-root .ms-nav-links a { font-size: 1rem; }
+  #ms-root .ms-nav-toggle { display: flex; }
+
+  #ms-root .ms-info-grid { grid-template-columns: 1fr; }
+  #ms-root .ms-info-block + .ms-info-block {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--divider);
+    padding-top: 2.2rem;
+  }
+
+  #ms-root .ms-footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  #ms-root #ms-access-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* スマートフォン */
+@media (max-width: 540px) {
+  /* ヒーロー：sticky nav 分の上部空白を解消しコンテンツを中央付近へ */
+  #ms-root .ms-hero {
+    min-height: calc(100svh - 68px); /* sticky nav 68px の分を引く */
+    height: auto;
+    justify-content: center;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  #ms-root .ms-hero-title {
+    font-size: clamp(2.2rem, 11vw, 3.5rem);
+  }
+
+  #ms-root .ms-hero-scroll {
+    display: none; /* モバイルでSCROLLインジケーター非表示 */
+  }
+
+  /* 他セクション */
+  #ms-root section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  #ms-root #ms-access-cta {
+    padding: 3rem 1.25rem;
+  }
+
+  #ms-root .ms-menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #ms-root .ms-courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #ms-root .ms-info-label {
+    width: 70px;
+  }
+
+  #ms-root .ms-info-row {
+    gap: 1.2rem;
+    font-size: 0.8rem;
+  }
+
+  #ms-root .ms-footer-inner { grid-template-columns: 1fr; }
+  #ms-root .ms-footer-bottom { flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+<!-- ════ HTML ════ -->
+<div id="ms-root">
+
+  <!-- センチネル（スクロール検知用） -->
+  <div id="ms-sentinel" style="height:1px; position:absolute; top:0;"></div>
+
+  <!-- ナビ -->
+  <nav id="ms-navbar">
+    <a class="ms-nav-logo" href="#ms-hero">まる<em>助</em></a>
+    <ul class="ms-nav-links" id="ms-navLinks">
+      <li><a href="#ms-menu">メニュー</a></li>
+      <li><a href="#ms-courses">コース</a></li>
+      <li><a href="#ms-info">アクセス</a></li>
+      <li><a href="tel:0505487-5954" class="ms-reserve">ご予約</a></li>
+    </ul>
+    <button class="ms-nav-toggle" id="ms-navToggle" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ヒーロー -->
+  <div class="ms-hero" id="ms-hero">
+    <div class="ms-hero-bg"></div>
+    <div class="ms-embers" id="ms-embers"></div>
+
+    <p class="ms-hero-eyebrow">秩父ホルモン協会直営店 — 霞が関</p>
+    <h1 class="ms-hero-title">
+      秩父ホルモン焼肉<br><em>まる助</em>
+    </h1>
+    <p class="ms-hero-tagline">秩父ホルモンは、噛み切れる。</p>
+    <div class="ms-hero-actions">
+      <a href="#ms-menu" class="ms-btn-primary">メニューを見る</a>
+      <a href="#ms-info" class="ms-btn-ghost">店舗情報</a>
+    </div>
+
+    <div class="ms-hero-scroll">
+      <span>SCROLL</span>
+      <div class="ms-scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- こだわり -->
+  <section id="ms-philosophy">
+    <div class="ms-reveal">
+      <p class="ms-section-label">Our Story</p>
+      <h2 class="ms-section-heading">前日・当日処理の<br>新鮮なホルモン</h2>
+      <div class="ms-divider"></div>
+      <p class="ms-section-lead">
+        秩父ホルモン協会直営店として、前日と当日に食肉処理した新鮮なホルモンのみを使用。秩父に伝わる伝統的な製法で丁寧に仕込み、炭火でじっくりと焼き上げます。鮮度が違うから、やわらかく、噛み切れる。
+      </p>
+      <p class="ms-section-lead" style="margin-top:1rem;">
+        川越・霞ヶ関の地に根ざし、本物の秩父ホルモンの美味しさをお届けします。
+      </p>
+    </div>
+    <div class="ms-philosophy-deco">
+      <div class="ms-ember-circle"></div>
+      <div class="ms-kanji-large">炭</div>
+    </div>
+  </section>
+
+  <!-- メニュー -->
+  <section id="ms-menu">
+    <div class="ms-reveal">
+      <p class="ms-section-label">À La Carte</p>
+      <h2 class="ms-section-heading">一品メニュー</h2>
+    </div>
+    <div class="ms-menu-grid">
+      <div class="ms-menu-item ms-reveal">
+        <p class="ms-item-num">01</p>
+        <h3 class="ms-item-name">秩父ホルモンミックス<br>（花火盛り）</h3>
+        <p class="ms-item-desc">看板メニュー。新鮮なホルモンを豪快に盛り合わせた、まる助の代名詞。</p>
+        <p class="ms-item-price"><sup>¥</sup>1,099</p>
+      </div>
+      <div class="ms-menu-item ms-reveal" style="transition-delay:0.1s">
+        <p class="ms-item-num">02</p>
+        <h3 class="ms-item-name">新鮮生センマイ</h3>
+        <p class="ms-item-desc">当日処理の新鮮なセンマイ。ごま油と塩でシンプルに。</p>
+        <p class="ms-item-price"><sup>¥</sup>528</p>
+      </div>
+      <div class="ms-menu-item ms-reveal" style="transition-delay:0.2s">
+        <p class="ms-item-num">03</p>
+        <h3 class="ms-item-name">タレ付けハラミ</h3>
+        <p class="ms-item-desc">秘伝のタレに漬け込んだハラミ。炭火で旨味を閉じ込めて。</p>
+        <p class="ms-item-price"><sup>¥</sup>1,408</p>
+      </div>
+      <div class="ms-menu-item ms-reveal" style="transition-delay:0.3s">
+        <p class="ms-item-num">04</p>
+        <h3 class="ms-item-name">上ロース</h3>
+        <p class="ms-item-desc">霜降りの旨味が凝縮した上質なロース。炭火で丁寧に仕上げます。</p>
+        <p class="ms-item-price"><sup>¥</sup>1,958</p>
+      </div>
+      <div class="ms-menu-item ms-reveal" style="transition-delay:0.4s">
+        <p class="ms-item-num">05</p>
+        <h3 class="ms-item-name">新鮮レバー</h3>
+        <p class="ms-item-desc">臭みがない新鮮なレバー。ねぎ塩またはごま油でどうぞ。</p>
+        <p class="ms-item-price"><sup>¥</sup>528</p>
+      </div>
+      <div class="ms-menu-item ms-reveal" style="transition-delay:0.5s; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:170px;">
+        <p style="font-size:0.68rem; letter-spacing:0.14em; color:var(--muted); text-align:center; line-height:2.3;">その他多数のメニュー<br>ご来店の際にご確認ください</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- コース -->
+  <section id="ms-courses">
+    <div class="ms-reveal">
+      <p class="ms-section-label">Set Menus</p>
+      <h2 class="ms-section-heading">コース・セットメニュー</h2>
+      <p class="ms-section-lead">宴会・ご宴席にぴったりのコースをご用意しています。</p>
+    </div>
+    <div class="ms-courses-grid">
+      <div class="ms-course-card ms-reveal">
+        <span class="ms-course-badge">PLAN 01</span>
+        <h3 class="ms-course-name">席のみプラン<br>飲み放題 2時間付き</h3>
+        <p class="ms-course-detail">お料理はお好みで追加注文いただけます。飲み放題付きでお得にご利用ください。</p>
+        <div class="ms-course-price">¥999 <span>/ 人</span></div>
+      </div>
+      <div class="ms-course-card ms-reveal" style="transition-delay:0.15s">
+        <span class="ms-course-badge">PLAN 02</span>
+        <h3 class="ms-course-name">看板盛り合わせ<br>＋ 飲み放題</h3>
+        <p class="ms-course-detail">まる助自慢の花火盛りをメインに、厳選ホルモンをご堪能いただける看板コース。</p>
+        <div class="ms-course-price">¥5,000 <span>/ 人</span></div>
+      </div>
+      <div class="ms-course-card ms-reveal" style="transition-delay:0.3s">
+        <span class="ms-course-badge">PLAN 03</span>
+        <h3 class="ms-course-name">食べ飲み放題<br>120分</h3>
+        <p class="ms-course-detail">新鮮なホルモンをたっぷり楽しみたい方へ。飲み放題付き120分コース。</p>
+        <div class="ms-course-price">¥3,500 <span>/ 人</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 店舗情報 -->
+  <section id="ms-info">
+    <div class="ms-reveal">
+      <p class="ms-section-label">Shop Info</p>
+      <h2 class="ms-section-heading">店舗情報</h2>
+    </div>
+    <div class="ms-info-grid">
+      <div class="ms-info-block ms-reveal">
+        <div class="ms-info-row">
+          <span class="ms-info-label">住所</span>
+          <span class="ms-info-value">埼玉県川越市霞ケ関東1-4-2</span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">電話</span>
+          <span class="ms-info-value">
+            <a href="tel:0505487-5954" style="color:inherit; text-decoration:none;">050-5487-5954</a>
+          </span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">アクセス</span>
+          <span class="ms-info-value">東武東上線 霞ヶ関駅<br>徒歩1分</span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">営業時間</span>
+          <span class="ms-info-value">
+            月〜金　16:00 – 24:00<br>
+            土・日　12:00 – 24:00<br>
+            <span style="font-size:0.76rem; color:var(--muted);">L.O. 23:00 / 不定休</span>
+          </span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">席数</span>
+          <span class="ms-info-value">48席（座敷・カウンター）</span>
+        </div>
+      </div>
+      <div class="ms-info-block ms-reveal">
+        <div class="ms-info-row">
+          <span class="ms-info-label">お支払い</span>
+          <span class="ms-info-value">VISA / Master / JCB<br>AMEX / Diners / Discover<br>PayPay</span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">設備</span>
+          <span class="ms-info-value">無料Wi-Fi / 車椅子対応<br>お子様連れOK / 禁煙席あり</span>
+        </div>
+        <div class="ms-info-row">
+          <span class="ms-info-label">駐車場</span>
+          <span class="ms-info-value">なし</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ms-facility-tags ms-reveal" style="margin-top:2.8rem;">
+      <span class="ms-facility-tag">無料 Wi-Fi</span>
+      <span class="ms-facility-tag">車椅子対応</span>
+      <span class="ms-facility-tag">お子様連れOK</span>
+      <span class="ms-facility-tag">禁煙席あり</span>
+      <span class="ms-facility-tag">PayPay</span>
+      <span class="ms-facility-tag">各種クレジットカード</span>
+      <span class="ms-facility-tag">座敷あり</span>
+      <span class="ms-facility-tag">カウンター席</span>
+    </div>
+  </section>
+
+  <!-- アクセスCTA -->
+  <div id="ms-access-cta">
+    <div class="ms-access-text ms-reveal">
+      <h3>東武東上線 霞ヶ関駅<br>徒歩 1 分</h3>
+      <p>埼玉県川越市霞ケ関東1-4-2</p>
+    </div>
+    <div class="ms-reveal">
+      <a href="https://maps.google.com/?q=埼玉県川越市霞ケ関東1-4-2"
+         target="_blank" rel="noopener" class="ms-btn-primary">
+        Google マップで見る
+      </a>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <div class="ms-footer-inner">
+      <div class="ms-footer-brand">
+        <div class="ms-logo-text">秩父ホルモン協会直営<br>秩父ホルモン焼肉 <em>まる助</em><br>霞が関店</div>
+        <p>前日・当日処理の新鮮なホルモンを<br>秩父式の炭火焼きでご提供します。</p>
+      </div>
+      <div class="ms-footer-col">
+        <h4>営業時間</h4>
+        <ul>
+          <li><strong>月〜金</strong> 16:00 – 24:00</li>
+          <li><strong>土・日</strong> 12:00 – 24:00</li>
+          <li>L.O. 23:00</li>
+          <li>不定休</li>
+        </ul>
+      </div>
+      <div class="ms-footer-col">
+        <h4>ご連絡</h4>
+        <ul>
+          <li><strong>TEL</strong> 050-5487-5954</li>
+          <li style="margin-top:0.5rem;">埼玉県川越市<br>霞ケ関東1-4-2</li>
+          <li style="margin-top:0.5rem;">東武東上線<br>霞ヶ関駅 徒歩1分</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ms-footer-bottom">
+      <p>© 2024 秩父ホルモン協会直営 まる助 霞が関店</p>
+      <p style="color:var(--ember); font-size:0.6rem; letter-spacing:0.2em;">CHICHIBU HORMONE ASSOCIATION</p>
+    </div>
+  </footer>
+
+</div><!-- /#ms-root -->
+
+<script>
+(function () {
+  // ナビ — スクロール検知（IntersectionObserver でセンチネル監視）
+  var sentinel = document.getElementById('ms-sentinel');
+  var navbar   = document.getElementById('ms-navbar');
+  if (sentinel && navbar) {
+    var navObs = new IntersectionObserver(function (entries) {
+      navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+    });
+    navObs.observe(sentinel);
+  }
+
+  // モバイルナビ トグル
+  var toggle   = document.getElementById('ms-navToggle');
+  var navLinks = document.getElementById('ms-navLinks');
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', function () {
+      navLinks.classList.toggle('ms-open');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('ms-open');
+      });
+    });
+  }
+
+  // スクロールリビール
+  var revealEls = document.querySelectorAll('#ms-root .ms-reveal');
+  var revObs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('ms-visible');
+        revObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(function (el) { revObs.observe(el); });
+
+  // 炎パーティクル
+  var container = document.getElementById('ms-embers');
+  if (!container) return;
+  function spawnEmber() {
+    var el   = document.createElement('div');
+    el.className = 'ms-ember-dot';
+    var size     = Math.random() * 3 + 1;
+    var x        = Math.random() * 100;
+    var duration = Math.random() * 8 + 5;
+    var delay    = Math.random() * 3;
+    var drift    = ((Math.random() - 0.5) * 120).toFixed(1) + 'px';
+    el.style.cssText = [
+      'width:'  + size + 'px',
+      'height:' + size + 'px',
+      'left:'   + x + '%',
+      'bottom:' + (Math.random() * 30) + '%',
+      '--ms-drift:' + drift,
+      'animation-duration:'  + duration + 's',
+      'animation-delay:'     + delay + 's',
+      'filter:blur(' + (Math.random() * 0.5).toFixed(2) + 'px)',
+      'box-shadow:0 0 ' + (size * 2) + 'px #c8813a'
+    ].join(';');
+    container.appendChild(el);
+    setTimeout(function () { el.remove(); }, (duration + delay) * 1000);
+  }
+  setInterval(spawnEmber, 650);
+  for (var i = 0; i < 8; i++) spawnEmber();
+})();
+</script>

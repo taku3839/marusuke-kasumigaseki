@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>秩父ホルモン焼肉 まる助 霞が関店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080706;
+      --bg-2: #100e0c;
+      --bg-3: #161210;
+      --ember: #c8813a;
+      --ember-dim: #8a5523;
+      --ember-bright: #e8a055;
+      --white: #f2ede8;
+      --muted: #7a7068;
+      --divider: #2a2420;
+      --font-display: 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Grain Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 70px;
+      background: linear-gradient(to bottom, rgba(8,7,6,0.95), rgba(8,7,6,0));
+      transition: background 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(8,7,6,0.97);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span {
+      color: var(--ember);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: clamp(1.5rem, 3vw, 3rem);
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-links .reserve-btn {
+      color: var(--ember);
+      border: 1px solid var(--ember-dim);
+      padding: 0.45rem 1.2rem;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links .reserve-btn:hover {
+      background: var(--ember);
+      color: var(--bg);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 8vw, 8rem);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 70%, rgba(200,129,58,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 30% 50%, rgba(200,129,58,0.06) 0%, transparent 60%),
+        linear-gradient(160deg, #0f0b08 0%, #080706 50%, #0a0704 100%);
+    }
+
+    /* Ember particles */
+    .embers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .ember-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--ember);
+      animation: float-up linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes float-up {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+      15%  { opacity: 0.8; }
+      70%  { opacity: 0.3; }
+      100% { transform: translateY(-120vh) translateX(var(--drift)) scale(0.2); opacity: 0; }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 1.6rem;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fade-up 1s 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fade-up 1s 0.55s forwards;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--ember);
+    }
+
+    .hero-tagline {
+      margin-top: 1.8rem;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      font-weight: 300;
+      color: rgba(242,237,232,0.65);
+      letter-spacing: 0.12em;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fade-up 1s 0.8s forwards;
+    }
+
+    .hero-actions {
+      margin-top: 2.8rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+      opacity: 0;
+      animation: fade-up 1s 1s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      padding: 1rem 2.4rem;
+      background: var(--ember);
+      color: var(--bg);
+      font-family: var(--font-body);
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--ember-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      padding: 1rem 2.4rem;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      border: 1px solid var(--divider);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+      color: var(--white);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: clamp(1.5rem, 8vw, 8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 2;
+      opacity: 0;
+      animation: fade-in 1s 1.4s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--ember), transparent);
+      animation: line-grow 1.5s 1.6s ease-out both, line-loop 2s 3.2s infinite;
+    }
+
+    @keyframes line-grow {
+      from { transform: scaleY(0); transform-origin: top; }
+      to   { transform: scaleY(1); transform-origin: top; }
+    }
+
+    @keyframes line-loop {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 8vw, 8rem);
+    }
+
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-lead {
+      font-size: 0.95rem;
+      color: rgba(242,237,232,0.62);
+      max-width: 52ch;
+      line-height: 2;
+      letter-spacing: 0.04em;
+    }
+
+    .divider-line {
+      width: 40px;
+      height: 1px;
+      background: var(--ember);
+      margin: 2rem 0;
+    }
+
+    /* ── PHILOSOPHY ── */
+    #philosophy {
+      background: var(--bg-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+
+    .philosophy-deco {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kanji-large {
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 18vw, 18rem);
+      font-weight: 800;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(200,129,58,0.25);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    .ember-circle {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,129,58,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ── MENU ── */
+    #menu {
+      background: var(--bg);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+      gap: 1px;
+      margin-top: 3.5rem;
+      border: 1px solid var(--divider);
+    }
+
+    .menu-item {
+      padding: 2rem 1.8rem;
+      background: var(--bg);
+      border: none;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .menu-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid transparent;
+      transition: border-color 0.3s;
+      pointer-events: none;
+    }
+
+    .menu-item:hover {
+      background: var(--bg-3);
+    }
+
+    .menu-item:hover::before {
+      border-color: var(--ember-dim);
+    }
+
+    .menu-item-num {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--ember-dim);
+      margin-bottom: 1rem;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 0.6rem;
+    }
+
+    .menu-item-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.7;
+      letter-spacing: 0.03em;
+    }
+
+    .menu-item-price {
+      margin-top: 1.2rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ember);
+      letter-spacing: -0.02em;
+    }
+
+    .menu-item-price sup {
+      font-size: 0.65em;
+      vertical-align: super;
+    }
+
+    /* ── COURSES ── */
+    #courses {
+      background: var(--bg-2);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .course-card {
+      background: var(--bg);
+      border: 1px solid var(--divider);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .course-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--ember), transparent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .course-card:hover {
+      border-color: var(--ember-dim);
+    }
+
+    .course-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .course-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--ember);
+      border: 1px solid var(--ember-dim);
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .course-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 0.8rem;
+    }
+
+    .course-detail {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .course-price {
+      margin-top: 1.8rem;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .course-price span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-weight: 300;
+    }
+
+    /* ── INFO ── */
+    #info {
+      background: var(--bg);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      margin-top: 3.5rem;
+    }
+
+    .info-block + .info-block {
+      border-left: 1px solid var(--divider);
+      padding-left: clamp(3rem, 6vw, 7rem);
+    }
+
+    .info-row {
+      display: flex;
+      gap: 2rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 0.85rem;
+    }
+
+    .info-row:first-child {
+      border-top: 1px solid var(--divider);
+    }
+
+    .info-label {
+      flex-shrink: 0;
+      width: 90px;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--ember);
+      padding-top: 0.15rem;
+    }
+
+    .info-value {
+      color: rgba(242,237,232,0.8);
+      line-height: 1.8;
+    }
+
+    .facility-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+
+    .facility-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      border: 1px solid var(--divider);
+      padding: 0.35rem 0.85rem;
+    }
+
+    /* ── MAP CTA ── */
+    #access-cta {
+      background: var(--bg-2);
+      padding: clamp(4rem, 7vw, 7rem) clamp(1.5rem, 8vw, 8rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .access-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .access-text p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--divider);
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 8vw, 8rem);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand .logo-text em {
+      font-style: normal;
+      color: var(--ember);
+    }
+
+    .footer-brand p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 2;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-col h4 {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      color: var(--ember);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.35rem 0;
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+
+    .footer-col li strong {
+      color: rgba(242,237,232,0.6);
+      font-weight: 400;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--divider);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV ── */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--white);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ── RESPONSIVE ── */
+
+    /* タブレット横〜小デスクトップ */
+    @media (max-width: 1024px) {
+      .footer-inner {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    /* タブレット */
+    @media (max-width: 860px) {
+      #philosophy {
+        grid-template-columns: 1fr;
+      }
+      .philosophy-deco { display: none; }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        bottom: 0;
+        width: 72vw;
+        background: rgba(10,8,7,0.97);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2.5rem 2rem;
+        gap: 2rem;
+        transform: translateX(100%);
+        transition: transform 0.35s ease;
+        border-left: 1px solid var(--divider);
+        z-index: 150;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 1rem; }
+      .nav-toggle { display: flex; }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-block + .info-block {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid var(--divider);
+        padding-top: 2.5rem;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+
+      #access-cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* スマートフォン */
+    @media (max-width: 540px) {
+      /* ヒーロー：コンテンツを中央寄りに・上部の空白を解消 */
+      #hero {
+        height: auto;
+        min-height: 100svh;
+        justify-content: center;
+        padding-top: calc(70px + 3rem); /* 固定ナビ高さ分を確保 */
+        padding-bottom: 3rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 11vw, 3.5rem);
+      }
+
+      .hero-scroll {
+        display: none; /* モバイルでSCROLLインジケーター非表示 */
+      }
+
+      /* 他セクション */
+      section:not(#hero) {
+        padding: 3.5rem 1.25rem;
+      }
+
+      #access-cta {
+        padding: 3rem 1.25rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .courses-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-label {
+        width: 72px;
+      }
+
+      .info-row {
+        gap: 1.2rem;
+        font-size: 0.8rem;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">まる<em>助</em></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#courses">コース</a></li>
+      <li><a href="#info">アクセス</a></li>
+      <li><a href="tel:0505487-5954" class="reserve-btn">ご予約</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+
+    <div class="embers" id="embers"></div>
+
+    <p class="hero-eyebrow">秩父ホルモン協会直営店 — 霞が関</p>
+    <h1 class="hero-title">
+      秩父ホルモン焼肉<br><em>まる助</em>
+    </h1>
+    <p class="hero-tagline">秩父ホルモンは、噛み切れる。</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">メニューを見る</a>
+      <a href="#info" class="btn-ghost">店舗情報</a>
+    </div>
+
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section id="philosophy">
+    <div class="philosophy-text reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-heading">前日・当日処理の<br>新鮮なホルモン</h2>
+      <div class="divider-line"></div>
+      <p class="section-lead">
+        秩父ホルモン協会直営店として、前日と当日に食肉処理した新鮮なホルモンのみを使用。秩父に伝わる伝統的な製法で丁寧に仕込み、炭火でじっくりと焼き上げます。鮮度が違うから、やわらかく、噛み切れる。
+      </p>
+      <p class="section-lead" style="margin-top:1rem;">
+        川越・霞ヶ関の地に根ざし、本物の秩父ホルモンの美味しさをお届けします。
+      </p>
+    </div>
+    <div class="philosophy-deco">
+      <div class="ember-circle"></div>
+      <div class="kanji-large">炭</div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="reveal">
+      <p class="section-label">À La Carte</p>
+      <h2 class="section-heading">一品メニュー</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item reveal">
+        <p class="menu-item-num">01</p>
+        <h3 class="menu-item-name">秩父ホルモンミックス<br>（花火盛り）</h3>
+        <p class="menu-item-desc">看板メニュー。新鮮なホルモンを豪快に盛り合わせた、まる助の代名詞。</p>
+        <p class="menu-item-price"><sup>¥</sup>1,099</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.1s">
+        <p class="menu-item-num">02</p>
+        <h3 class="menu-item-name">新鮮生センマイ</h3>
+        <p class="menu-item-desc">当日処理の新鮮なセンマイ。ごま油と塩でシンプルに。</p>
+        <p class="menu-item-price"><sup>¥</sup>528</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.2s">
+        <p class="menu-item-num">03</p>
+        <h3 class="menu-item-name">タレ付けハラミ</h3>
+        <p class="menu-item-desc">秘伝のタレに漬け込んだハラミ。炭火で旨味を閉じ込めて。</p>
+        <p class="menu-item-price"><sup>¥</sup>1,408</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.3s">
+        <p class="menu-item-num">04</p>
+        <h3 class="menu-item-name">上ロース</h3>
+        <p class="menu-item-desc">霜降りの旨味が凝縮した上質なロース。炭火で丁寧に仕上げます。</p>
+        <p class="menu-item-price"><sup>¥</sup>1,958</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.4s">
+        <p class="menu-item-num">05</p>
+        <h3 class="menu-item-name">新鮮レバー</h3>
+        <p class="menu-item-desc">臭みがない新鮮なレバー。ねぎ塩またはごま油でどうぞ。</p>
+        <p class="menu-item-price"><sup>¥</sup>528</p>
+      </div>
+      <div class="menu-item reveal" style="transition-delay:0.5s; display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:180px;">
+        <p style="font-size:0.7rem; letter-spacing:0.15em; color:var(--muted); text-align:center; line-height:2.2;">その他多数のメニュー<br>ご来店の際にご確認ください</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="reveal">
+      <p class="section-label">Set Menus</p>
+      <h2 class="section-heading">コース・セットメニュー</h2>
+      <p class="section-lead">宴会・ご宴席にぴったりのコースをご用意しています。</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <span class="course-badge">PLAN 01</span>
+        <h3 class="course-name">席のみプラン<br>飲み放題 2時間付き</h3>
+        <p class="course-detail">お料理はお好みで追加注文いただけます。飲み放題付きでお得にご利用ください。</p>
+        <div class="course-price">¥999 <span>/ 人</span></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:0.15s">
+        <span class="course-badge">PLAN 02</span>
+        <h3 class="course-name">看板盛り合わせ<br>＋ 飲み放題</h3>
+        <p class="course-detail">まる助自慢の花火盛りをメインに、厳選ホルモンをご堪能いただける看板コース。</p>
+        <div class="course-price">¥5,000 <span>/ 人</span></div>
+      </div>
+      <div class="course-card reveal" style="transition-delay:0.3s">
+        <span class="course-badge">PLAN 03</span>
+        <h3 class="course-name">食べ飲み放題<br>120分</h3>
+        <p class="course-detail">新鮮なホルモンをたっぷり楽しみたい方へ。飲み放題付き120分コース。</p>
+        <div class="course-price">¥3,500 <span>/ 人</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info">
+    <div class="reveal">
+      <p class="section-label">Shop Info</p>
+      <h2 class="section-heading">店舗情報</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-block reveal">
+        <div class="info-row">
+          <span class="info-label">住所</span>
+          <span class="info-value">埼玉県川越市霞ケ関東1-4-2</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">電話</span>
+          <span class="info-value"><a href="tel:0505487-5954" style="color:inherit; text-decoration:none;">050-5487-5954</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">アクセス</span>
+          <span class="info-value">東武東上線 霞ヶ関駅<br>徒歩1分</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">営業時間</span>
+          <span class="info-value">
+            月〜金　16:00 – 24:00<br>
+            土・日　12:00 – 24:00<br>
+            <span style="font-size:0.78rem; color:var(--muted);">L.O. 23:00 / 不定休</span>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">席数</span>
+          <span class="info-value">48席（座敷・カウンター）</span>
+        </div>
+      </div>
+      <div class="info-block reveal">
+        <div class="info-row">
+          <span class="info-label">お支払い</span>
+          <span class="info-value">VISA / Master / JCB<br>AMEX / Diners / Discover<br>PayPay</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">設備</span>
+          <span class="info-value">無料Wi-Fi / 車椅子対応<br>お子様連れOK / 禁煙席あり</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">駐車場</span>
+          <span class="info-value">なし</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="facility-tags reveal" style="margin-top:3rem;">
+      <span class="facility-tag">無料 Wi-Fi</span>
+      <span class="facility-tag">車椅子対応</span>
+      <span class="facility-tag">お子様連れOK</span>
+      <span class="facility-tag">禁煙席あり</span>
+      <span class="facility-tag">PayPay</span>
+      <span class="facility-tag">各種クレジットカード</span>
+      <span class="facility-tag">座敷あり</span>
+      <span class="facility-tag">カウンター席</span>
+    </div>
+  </section>
+
+  <!-- ACCESS CTA -->
+  <div id="access-cta">
+    <div class="access-text reveal">
+      <h3>東武東上線 霞ヶ関駅<br>徒歩 1 分</h3>
+      <p>埼玉県川越市霞ケ関東1-4-2</p>
+    </div>
+    <div class="reveal">
+      <a href="https://maps.google.com/?q=埼玉県川越市霞ケ関東1-4-2" target="_blank" rel="noopener" class="btn-primary">Google マップで見る</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo-text">秩父ホルモン協会直営<br>秩父ホルモン焼肉 <em>まる助</em><br>霞が関店</div>
+        <p>前日・当日処理の新鮮なホルモンを<br>秩父式の炭火焼きでご提供します。</p>
+      </div>
+      <div class="footer-col">
+        <h4>営業時間</h4>
+        <ul>
+          <li><strong>月〜金</strong> 16:00 – 24:00</li>
+          <li><strong>土・日</strong> 12:00 – 24:00</li>
+          <li>L.O. 23:00</li>
+          <li>不定休</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ご連絡</h4>
+        <ul>
+          <li><strong>TEL</strong> 050-5487-5954</li>
+          <li style="margin-top:0.5rem;">埼玉県川越市<br>霞ケ関東1-4-2</li>
+          <li style="margin-top:0.5rem;">東武東上線<br>霞ヶ関駅 徒歩1分</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 秩父ホルモン協会直営 まる助 霞が関店</p>
+      <p style="color:var(--ember); font-size:0.6rem; letter-spacing:0.2em;">CHICHIBU HORMONE ASSOCIATION</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks  = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Ember particles
+    const emberContainer = document.getElementById('embers');
+    function spawnEmber() {
+      const el = document.createElement('div');
+      el.className = 'ember-dot';
+      const size = Math.random() * 3 + 1;
+      const x = Math.random() * 100;
+      const duration = Math.random() * 8 + 5;
+      const delay = Math.random() * 3;
+      const drift = (Math.random() - 0.5) * 120 + 'px';
+      el.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${x}%; bottom:${Math.random() * 30}%;
+        --drift:${drift};
+        animation-duration:${duration}s;
+        animation-delay:${delay}s;
+        filter: blur(${Math.random() * 0.5}px);
+        box-shadow: 0 0 ${size * 2}px var(--ember);
+      `;
+      emberContainer.appendChild(el);
+      setTimeout(() => el.remove(), (duration + delay) * 1000);
+    }
+    setInterval(spawnEmber, 600);
+    for (let i = 0; i < 8; i++) spawnEmber();
+  </script>
+</body>
+</html>
